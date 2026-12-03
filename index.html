@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My love ♥</title>
+  <meta name="description"
+    content="A little interactive birthday album, love letter, and birthday wish made just for you.">
+
+  <!-- Fonts: Editorial Serif + Cursive Handwriting + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/album-data.js"></script>
+  <script defer src="./js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <button type="button" id="motion-toggle" class="motion-toggle" aria-label="Pause background animations">
+    <span class="motion-dot" aria-hidden="true"></span>
+    <span class="motion-label">Pause motion</span>
+  </button>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="ambient-hearts" aria-hidden="true">
+        <span class="float-heart h1">♥</span>
+        <span class="float-heart h2">♡</span>
+        <span class="float-heart h3">♥</span>
+        <span class="float-heart h4">♡</span>
+        <span class="float-heart h5">♥</span>
+        <span class="float-heart h6">✦</span>
+      </div>
+
+      <div class="hero-card">
+        <p class="eyebrow">A Little Birthday Keepsake</p>
+        <!-- EDIT HERE: Replace [Her Name] with her name or nickname -->
+        <h1 id="hero-heading">
+          Happy Birthday, <span class="accent-script">My Love</span>
+        </h1>
+        <p class="hero-subtitle">
+          <!-- EDIT HERE: Replace with a short opening line -->
+          Today is all about celebrating your smile, your warmth,
+          and every little moment we have shared so far. Scroll down to unwrap your album.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cupid-stage">
+            Begin the Story
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-ghost" href="#album">Jump to Photos</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll gently</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROGRESSIVE SCROLL-DRIVEN CUTE CUPID -->
+    <section id="cupid-stage" class="cupid-section" aria-labelledby="cupid-heading">
+      <div class="cupid-sticky">
+        <div class="section-intro">
+          <p class="eyebrow">Chapter One</p>
+          <h2 id="cupid-heading">Cupid’s Special Delivery</h2>
+          <p class="section-copy">Keep scrolling slowly to watch Cupid send a little birthday love across the screen.
+          </p>
+        </div>
+
+        <div class="cupid-arena">
+          <!-- Cute Cupid SVG (decorative) -->
+          <div class="cupid-character" aria-hidden="true">
+            <svg class="cupid-svg" viewBox="0 0 220 220" width="220" height="220">
+              <!-- Soft aura -->
+              <circle cx="105" cy="112" r="78" fill="rgba(201, 24, 74, 0.16)" />
+              <!-- Left & Right Feathered Wings -->
+              <path d="M84,96 C46,64 26,82 44,108 C30,116 40,136 68,128 Z" fill="#faf6f2" stroke="#ffccd5"
+                stroke-width="2.5" />
+              <path d="M90,104 C56,88 48,104 62,118" fill="none" stroke="#ffccd5" stroke-width="2"
+                stroke-linecap="round" />
+              <!-- Halo -->
+              <ellipse cx="105" cy="34" rx="22" ry="6.5" fill="none" stroke="#e6b85c" stroke-width="3.5" />
+              <!-- Cute Body / Tunic -->
+              <path d="M82,112 C76,144 82,170 105,172 C128,170 134,144 128,112 Z" fill="#faf6f2" stroke="#ffccd5"
+                stroke-width="2" />
+              <!-- Crimson Sash -->
+              <path d="M84,128 Q108,142 128,120 L129,134 Q108,154 83,142 Z" fill="#ba181b" />
+              <!-- Legs / Little Feet -->
+              <path d="M94,170 L88,188 M116,170 L122,188" stroke="#ffd6ba" stroke-width="9" stroke-linecap="round" />
+              <!-- Head -->
+              <circle cx="106" cy="78" r="30" fill="#ffd6ba" />
+              <!-- Curls -->
+              <circle cx="84" cy="60" r="11" fill="#4a2511" />
+              <circle cx="98" cy="52" r="12" fill="#4a2511" />
+              <circle cx="114" cy="53" r="11" fill="#4a2511" />
+              <circle cx="126" cy="62" r="10" fill="#4a2511" />
+              <!-- Cute Eyes & Smile -->
+              <circle cx="99" cy="77" r="3" fill="#161214" />
+              <circle cx="116" cy="77" r="3" fill="#161214" />
+              <circle cx="93" cy="84" r="5" fill="#ff758f" fill-opacity="0.55" />
+              <circle cx="122" cy="84" r="5" fill="#ff758f" fill-opacity="0.55" />
+              <path d="M103,87 Q108,93 114,87" fill="none" stroke="#800f2f" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Golden Bow -->
+              <g class="cupid-bow-group">
+                <path d="M144,68 C176,88 176,134 144,154" fill="none" stroke="#e6b85c" stroke-width="4.5"
+                  stroke-linecap="round" />
+                <path class="cupid-bowstring" d="M144,68 L132,111 L144,154" fill="none" stroke="#faf6f2"
+                  stroke-width="2" stroke-linecap="round" />
+                <!-- Arm holding bow -->
+                <path d="M124,112 L152,111" stroke="#ffd6ba" stroke-width="8" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Flight Arc / Dotted Path -->
+          <div class="cupid-flight-track" aria-hidden="true">
+            <svg class="flight-path-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
+              <path d="M 10,75 Q 250,10 485,68" fill="none" stroke="rgba(255, 204, 213, 0.3)" stroke-width="3"
+                stroke-dasharray="8 10" stroke-linecap="round" />
+            </svg>
+
+            <!-- Moving Heart-Tipped Arrow -->
+            <div class="cupid-arrow">
+              <svg viewBox="0 0 110 36" width="110" height="36">
+                <!-- Feather fletching -->
+                <path d="M8,18 L2,10 L18,14 L8,18 L2,26 L18,22 Z" fill="#ffccd5" />
+                <!-- Shaft -->
+                <line x1="12" y1="18" x2="86" y2="18" stroke="#e6b85c" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Heart arrowhead -->
+                <path d="M84,18 C84,10 95,8 99,14 C104,18 96,26 84,18 Z" fill="#e63946" />
+                <path d="M82,11 L106,18 L82,25 L88,18 Z" fill="#e63946" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Target Heart -->
+          <div class="cupid-target" aria-hidden="true">
+            <div class="target-burst"></div>
+            <svg class="target-heart-svg" viewBox="0 0 140 140" width="140" height="140">
+              <defs>
+                <radialGradient id="heartGlow" cx="0.5" cy="0.45" r="0.55">
+                  <stop offset="0%" stop-color="#ff4d6d" />
+                  <stop offset="65%" stop-color="#ba181b" />
+                  <stop offset="100%" stop-color="#660708" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M70,118 C70,118 18,86 18,48 C18,28 34,16 50,16 C61,16 68,23 70,29 C72,23 79,16 90,16 C106,16 122,28 122,48 C122,86 70,118 70,118 Z"
+                fill="url(#heartGlow)" stroke="#faf6f2" stroke-width="3" />
+              <path d="M40,36 Q46,27 56,28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3.5"
+                stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="cupid-caption">
+          <span>Every arrow, every heartbeat, every memory leads right back to you.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POLAROID PHOTO ALBUM CAROUSEL -->
+    <section id="album" class="album-section" aria-labelledby="album-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Chapter Two</p>
+        <h2 id="album-heading">Our Polaroid Scrapbook</h2>
+        <p class="section-copy">
+          Click the arrows or swipe to glide through our favorite moments one by one.
+          Tap <strong>Love</strong> (or double-tap any photo) to heart it.
+        </p>
+      </div>
+
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our Polaroid Photo Album">
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="carousel-btn" data-direction="next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="carousel-track" tabindex="0" role="group" aria-label="Polaroid photo slides">
+          <!-- Slides are populated from js/album-data.js, with no-JS fallback notice -->
+          <noscript>
+            <p class="noscript-note">Please enable JavaScript to view the interactive Polaroid carousel.</p>
+          </noscript>
+        </div>
+
+        <p class="visually-hidden" id="carousel-status" role="status" aria-live="polite"></p>
+
+        <nav class="carousel-markers" aria-label="Choose a photo slide"></nav>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CURSIVE BIRTHDAY LETTER -->
+    <section id="letter" class="letter-section" aria-labelledby="letter-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Chapter Three</p>
+        <h2 id="letter-heading">A Note From My Heart</h2>
+      </div>
+
+      <article class="letter-paper">
+        <div class="wax-seal" aria-hidden="true">
+          <span>♥</span>
+        </div>
+
+        <div class="letter-content">
+          <!-- EDIT HERE: Replace all placeholder letter text with your real message -->
+          <p class="letter-date">Written for your special day</p>
+          <p class="letter-salutation">Dearest Bubichan,</p>
+
+          <p>
+            Happy Birthday to the person who makes every ordinary day
+            feel softer, brighter, and infinitely happier just by being in it. I still remember the day
+            we reached out to each other on Instagram for the first time. I told Sneho, she is the one.
+            And just in a matter of time, you became the one for me.
+          </p>
+
+          <p>
+            Thank you for your endless love and kindness, your laugh that instantly
+            fixes my mood, and the way you turn small, quiet moments into memories I never want to
+            forget. You deserve every bit of joy, warmth, and magic today and every day after.
+          </p>
+
+          <p>
+            Keep shining the way you always do. No matter how many birthdays
+            pass, I hope you always feel just how deeply cherished and loved you are.
+          </p>
+
+          <p class="letter-closing">
+            Forever yours,<br>
+            <span class="letter-signature">Sohan</span>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 5: MAKE A WISH / BLOW OUT CANDLES FINALE -->
+    <section id="wish" class="wish-section" aria-labelledby="wish-heading">
+      <div class="section-intro">
+        <p class="eyebrow">Grand Finale</p>
+        <h2 id="wish-heading">Make a Birthday Wish</h2>
+        <p class="section-copy">
+          Close your eyes, make a secret wish, then tap each candle flame—or press the button below—to blow them out.
+        </p>
+      </div>
+
+      <div class="cake-stage">
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="cake-wrapper">
+          <div class="candles-row" role="group" aria-label="Birthday candles">
+            <button type="button" class="candle-btn" data-candle="1" aria-pressed="false"
+              aria-label="Blow out candle 1">
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body c1" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="2" aria-pressed="false"
+              aria-label="Blow out candle 2">
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body c2" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="3" aria-pressed="false"
+              aria-label="Blow out candle 3">
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body c3" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="4" aria-pressed="false"
+              aria-label="Blow out candle 4">
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body c4" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="candle-btn" data-candle="5" aria-pressed="false"
+              aria-label="Blow out candle 5">
+              <span class="candle-smoke" aria-hidden="true"></span>
+              <span class="candle-flame" aria-hidden="true"></span>
+              <span class="candle-wick" aria-hidden="true"></span>
+              <span class="candle-body c5" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Red Velvet Cake Tiers -->
+          <div class="cake-body" aria-hidden="true">
+            <div class="cake-tier-top">
+              <div class="frosting-drip"></div>
+              <div class="cake-berries">
+                <span class="berry b1"></span>
+                <span class="berry b2"></span>
+                <span class="berry b3"></span>
+                <span class="pearl p1"></span>
+                <span class="pearl p2"></span>
+              </div>
+            </div>
+            <div class="cake-tier-bottom">
+              <div class="cake-ribbon"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p class="candle-counter" id="candle-counter" aria-live="polite">
+          5 of 5 candles lit — tap a flame or blow them all out!
+        </p>
+
+        <div class="wish-controls">
+          <button type="button" id="blow-all-btn" class="btn btn-primary">
+            Blow Out the Candles
+          </button>
+          <button type="button" id="relight-btn" class="btn btn-ghost" hidden>
+            Relight Candles
+          </button>
+        </div>
+
+        <div id="wish-reveal" class="wish-reveal" hidden>
+          <p class="wish-reveal-script">Your wish is on its way to the stars ♥</p>
+          <p class="wish-reveal-sub">
+            Happy Birthday, [Her Name]. May this year bring you endless reasons to smile.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with ♥ for my Cutiepie from your Sohan</p>
+  </footer>
+</body>
+
+</html>
