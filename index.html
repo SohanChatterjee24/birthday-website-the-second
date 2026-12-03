@@ -52,11 +52,11 @@
           and every little moment we have shared so far. Scroll down to unwrap your album.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#cupid-stage">
-            Begin the Story
+          <a class="btn btn-primary" href="#album">
+            Open Our Album
             <span aria-hidden="true">↓</span>
           </a>
-          <a class="btn btn-ghost" href="#album">Jump to Photos</a>
+          <a class="btn btn-ghost" href="#letter">Read My Letter</a>
         </div>
       </div>
 
@@ -66,112 +66,100 @@
       </div>
     </section>
 
-    <!-- SECTION 2: PROGRESSIVE SCROLL-DRIVEN CUTE CUPID -->
-    <section id="cupid-stage" class="cupid-section" aria-labelledby="cupid-heading">
-      <div class="cupid-sticky">
-        <div class="section-intro">
-          <p class="eyebrow">Chapter One</p>
-          <h2 id="cupid-heading">Cupid’s Special Delivery</h2>
-          <p class="section-copy">Keep scrolling slowly to watch Cupid send a little birthday love across the screen.
-          </p>
-        </div>
+    <!-- FIXED LEFT-BORDER SCROLL-DRIVEN CUPID RAIL -->
+    <aside id="cupid-rail" class="cupid-rail" aria-hidden="true">
+      <!-- Top-Left Target Heart + Confetti Explosion Layer -->
+      <div class="rail-heart-target" id="rail-heart-target">
+        <div class="rail-heart-glow"></div>
+        <div class="rail-heart-confetti" id="rail-heart-confetti"></div>
+        <svg class="rail-heart-svg" viewBox="0 0 140 140" width="90" height="90">
+          <defs>
+            <radialGradient id="railHeartGlow" cx="0.5" cy="0.45" r="0.55">
+              <stop offset="0%" stop-color="#ff4d6d" />
+              <stop offset="65%" stop-color="#ba181b" />
+              <stop offset="100%" stop-color="#660708" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M70,118 C70,118 18,86 18,48 C18,28 34,16 50,16 C61,16 68,23 70,29 C72,23 79,16 90,16 C106,16 122,28 122,48 C122,86 70,118 70,118 Z"
+            fill="url(#railHeartGlow)" stroke="#faf6f2" stroke-width="3.5" />
+          <path d="M40,36 Q46,27 56,28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3.5"
+            stroke-linecap="round" />
+        </svg>
+      </div>
 
-        <div class="cupid-arena">
-          <!-- Cute Cupid SVG (decorative) -->
-          <div class="cupid-character" aria-hidden="true">
-            <svg class="cupid-svg" viewBox="0 0 220 220" width="220" height="220">
-              <!-- Soft aura -->
-              <circle cx="105" cy="112" r="78" fill="rgba(201, 24, 74, 0.16)" />
-              <!-- Left & Right Feathered Wings -->
-              <path d="M84,96 C46,64 26,82 44,108 C30,116 40,136 68,128 Z" fill="#faf6f2" stroke="#ffccd5"
-                stroke-width="2.5" />
-              <path d="M90,104 C56,88 48,104 62,118" fill="none" stroke="#ffccd5" stroke-width="2"
-                stroke-linecap="round" />
-              <!-- Halo -->
-              <ellipse cx="105" cy="34" rx="22" ry="6.5" fill="none" stroke="#e6b85c" stroke-width="3.5" />
-              <!-- Cute Body / Tunic -->
-              <path d="M82,112 C76,144 82,170 105,172 C128,170 134,144 128,112 Z" fill="#faf6f2" stroke="#ffccd5"
-                stroke-width="2" />
-              <!-- Crimson Sash -->
-              <path d="M84,128 Q108,142 128,120 L129,134 Q108,154 83,142 Z" fill="#ba181b" />
-              <!-- Legs / Little Feet -->
-              <path d="M94,170 L88,188 M116,170 L122,188" stroke="#ffd6ba" stroke-width="9" stroke-linecap="round" />
-              <!-- Head -->
-              <circle cx="106" cy="78" r="30" fill="#ffd6ba" />
-              <!-- Curls -->
-              <circle cx="84" cy="60" r="11" fill="#4a2511" />
-              <circle cx="98" cy="52" r="12" fill="#4a2511" />
-              <circle cx="114" cy="53" r="11" fill="#4a2511" />
-              <circle cx="126" cy="62" r="10" fill="#4a2511" />
-              <!-- Cute Eyes & Smile -->
-              <circle cx="99" cy="77" r="3" fill="#161214" />
-              <circle cx="116" cy="77" r="3" fill="#161214" />
-              <circle cx="93" cy="84" r="5" fill="#ff758f" fill-opacity="0.55" />
-              <circle cx="122" cy="84" r="5" fill="#ff758f" fill-opacity="0.55" />
-              <path d="M103,87 Q108,93 114,87" fill="none" stroke="#800f2f" stroke-width="2.4" stroke-linecap="round" />
-              <!-- Golden Bow -->
-              <g class="cupid-bow-group">
-                <path d="M144,68 C176,88 176,134 144,154" fill="none" stroke="#e6b85c" stroke-width="4.5"
+          <!-- Left-Border Curvy Arrow Trajectory -->
+          <div class="rail-track" id="rail-track">
+            <svg class="rail-trajectory-svg" viewBox="0 0 80 400" preserveAspectRatio="none">
+              <path id="rail-curve-path" d="M 40,392 C 74,288 6,112 40,8" fill="none" stroke="rgba(255, 204, 213, 0.38)"
+                stroke-width="2.5" stroke-dasharray="7 10" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            </svg>
+
+              <div class="rail-arrow-mover" id="rail-arrow-mover">
+                <div class="rail-arrow">
+                  <svg viewBox="0 0 36 86" width="32" height="76">
+                    <!-- Upward-pointing Heart Arrowhead -->
+                    <path d="M18,4 L26,24 L18,19 L10,24 Z" fill="#e63946" />
+                    <path d="M18,24 C10,24 8,14 14,10 C18,6 26,13 18,24 Z" fill="#e63946" />
+                    <!-- Golden Shaft -->
+                    <line x1="18" y1="20" x2="18" y2="74" stroke="#e6b85c" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Feather Fletching -->
+                    <path d="M18,72 L10,82 L14,66 L18,72 L26,82 L22,66 Z" fill="#ffccd5" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Cute Cupid Aiming Upward -->
+            <div class="rail-cupid">
+              <svg class="rail-cupid-svg" viewBox="0 0 200 220" width="110" height="120">
+                <!-- Soft aura -->
+                <circle cx="100" cy="124" r="68" fill="rgba(201, 24, 74, 0.18)" />
+                <!-- Fluffy Wings -->
+                <path d="M74,126 C40,98 22,116 38,140 C26,148 36,166 64,156 Z" fill="#faf6f2" stroke="#ffccd5"
+                  stroke-width="2.5" />
+                <path d="M126,126 C160,98 178,116 162,140 C174,148 164,166 136,156 Z" fill="#faf6f2" stroke="#ffccd5"
+                  stroke-width="2.5" />
+                <!-- Halo -->
+                <ellipse cx="100" cy="54" rx="20" ry="6" fill="none" stroke="#e6b85c" stroke-width="3.2" />
+                <!-- Body / Tunic -->
+                <path d="M78,132 C74,162 80,188 100,190 C120,188 126,162 122,132 Z" fill="#faf6f2" stroke="#ffccd5"
+                  stroke-width="2" />
+                <!-- Crimson Sash -->
+                <path d="M79,146 Q100,158 122,140 L123,154 Q100,170 78,160 Z" fill="#ba181b" />
+                <!-- Little Feet -->
+                <path d="M89,188 L83,204 M111,188 L117,204" stroke="#ffd6ba" stroke-width="8" stroke-linecap="round" />
+                <!-- Head looking upward -->
+                <circle cx="100" cy="98" r="27" fill="#ffd6ba" />
+                <!-- Curls -->
+                <circle cx="79" cy="84" r="10" fill="#4a2511" />
+                <circle cx="92" cy="74" r="11" fill="#4a2511" />
+                <circle cx="108" cy="74" r="11" fill="#4a2511" />
+                <circle cx="121" cy="84" r="10" fill="#4a2511" />
+                <!-- Cute Eyes looking up & Smile -->
+                <circle cx="91" cy="95" r="3" fill="#161214" />
+                <circle cx="109" cy="95" r="3" fill="#161214" />
+                <circle cx="85" cy="103" r="4.8" fill="#ff758f" fill-opacity="0.55" />
+                <circle cx="115" cy="103" r="4.8" fill="#ff758f" fill-opacity="0.55" />
+                <path d="M95,107 Q100,112 105,107" fill="none" stroke="#800f2f" stroke-width="2.4"
                   stroke-linecap="round" />
-                <path class="cupid-bowstring" d="M144,68 L132,111 L144,154" fill="none" stroke="#faf6f2"
-                  stroke-width="2" stroke-linecap="round" />
-                <!-- Arm holding bow -->
-                <path d="M124,112 L152,111" stroke="#ffd6ba" stroke-width="8" stroke-linecap="round" />
-              </g>
-            </svg>
-          </div>
-
-          <!-- Flight Arc / Dotted Path -->
-          <div class="cupid-flight-track" aria-hidden="true">
-            <svg class="flight-path-svg" viewBox="0 0 500 120" preserveAspectRatio="none">
-              <path d="M 10,75 Q 250,10 485,68" fill="none" stroke="rgba(255, 204, 213, 0.3)" stroke-width="3"
-                stroke-dasharray="8 10" stroke-linecap="round" />
-            </svg>
-
-            <!-- Moving Heart-Tipped Arrow -->
-            <div class="cupid-arrow">
-              <svg viewBox="0 0 110 36" width="110" height="36">
-                <!-- Feather fletching -->
-                <path d="M8,18 L2,10 L18,14 L8,18 L2,26 L18,22 Z" fill="#ffccd5" />
-                <!-- Shaft -->
-                <line x1="12" y1="18" x2="86" y2="18" stroke="#e6b85c" stroke-width="3.5" stroke-linecap="round" />
-                <!-- Heart arrowhead -->
-                <path d="M84,18 C84,10 95,8 99,14 C104,18 96,26 84,18 Z" fill="#e63946" />
-                <path d="M82,11 L106,18 L82,25 L88,18 Z" fill="#e63946" />
+                <!-- Upward-Aimed Golden Bow -->
+                <g class="cupid-bow-group">
+                  <path d="M62,56 C82,26 118,26 138,56" fill="none" stroke="#e6b85c" stroke-width="4.5"
+                    stroke-linecap="round" />
+                  <path d="M62,56 L100,68 L138,56" fill="none" stroke="#faf6f2" stroke-width="2"
+                    stroke-linecap="round" />
+                  <!-- Hands holding bow up -->
+                  <path d="M82,126 L78,60 M118,126 L122,60" stroke="#ffd6ba" stroke-width="7" stroke-linecap="round" />
+                </g>
               </svg>
             </div>
-          </div>
+    </aside>
 
-          <!-- Target Heart -->
-          <div class="cupid-target" aria-hidden="true">
-            <div class="target-burst"></div>
-            <svg class="target-heart-svg" viewBox="0 0 140 140" width="140" height="140">
-              <defs>
-                <radialGradient id="heartGlow" cx="0.5" cy="0.45" r="0.55">
-                  <stop offset="0%" stop-color="#ff4d6d" />
-                  <stop offset="65%" stop-color="#ba181b" />
-                  <stop offset="100%" stop-color="#660708" />
-                </radialGradient>
-              </defs>
-              <path
-                d="M70,118 C70,118 18,86 18,48 C18,28 34,16 50,16 C61,16 68,23 70,29 C72,23 79,16 90,16 C106,16 122,28 122,48 C122,86 70,118 70,118 Z"
-                fill="url(#heartGlow)" stroke="#faf6f2" stroke-width="3" />
-              <path d="M40,36 Q46,27 56,28" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3.5"
-                stroke-linecap="round" />
-            </svg>
-          </div>
-        </div>
-
-        <p class="cupid-caption">
-          <span>Every arrow, every heartbeat, every memory leads right back to you.</span>
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 3: POLAROID PHOTO ALBUM CAROUSEL -->
+    <!-- SECTION 2: POLAROID PHOTO ALBUM CAROUSEL -->
     <section id="album" class="album-section" aria-labelledby="album-heading">
       <div class="section-intro">
-        <p class="eyebrow">Chapter Two</p>
+        <p class="eyebrow">Chapter One</p>
         <h2 id="album-heading">Our Polaroid Scrapbook</h2>
         <p class="section-copy">
           Click the arrows or swipe to glide through our favorite moments one by one.
@@ -208,10 +196,10 @@
       </div>
     </section>
 
-    <!-- SECTION 4: CURSIVE BIRTHDAY LETTER -->
+    <!-- SECTION 3: CURSIVE BIRTHDAY LETTER -->
     <section id="letter" class="letter-section" aria-labelledby="letter-heading">
       <div class="section-intro">
-        <p class="eyebrow">Chapter Three</p>
+        <p class="eyebrow">Chapter Two</p>
         <h2 id="letter-heading">A Note From My Heart</h2>
       </div>
 
@@ -345,10 +333,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>Made with ♥ for my Cutiepie from your Sohan</p>
-  </footer>
 </body>
 
 </html>
