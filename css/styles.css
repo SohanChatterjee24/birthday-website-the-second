@@ -328,232 +328,173 @@ body.motion-paused .motion-dot {
   background: linear-gradient(to bottom, var(--crimson-bright), transparent);
 }
 
-/* ---------------- Section 2: Scroll-Driven Cute Cupid ---------------- */
-.cupid-section {
-  position: relative;
-  min-height: 125vh;
-  padding: 4.5rem 1.25rem;
-  background: linear-gradient(180deg, transparent, rgba(128, 15, 47, 0.16) 45%, transparent);
-  --cupid-p: 1;
+/* ---------------- Fixed Left-Border Cupid Rail ---------------- */
+@media (max-width: 1180px) {
+  main {
+    padding-left: clamp(54px, 9vw, 108px);
+  }
 }
 
-.cupid-sticky {
-  position: sticky;
-  top: 5.2rem;
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 2.2rem 1.25rem 2.6rem;
-  border-radius: var(--radius-lg);
-  background: rgba(20, 13, 16, 0.85);
-  border: 1px solid rgba(255, 204, 213, 0.16);
-  box-shadow: var(--shadow-velvet);
-}
-
-.cupid-arena {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0.75rem 0;
-}
-
-.cupid-character {
-  width: clamp(110px, 20vw, 195px);
+.cupid-rail {
+  position: fixed;
+  top: clamp(0.75rem, 2.2vh, 1.4rem);
+  bottom: clamp(0.75rem, 2.2vh, 1.4rem);
+  left: clamp(4px, 1.2vw, 22px);
+  width: clamp(50px, 7vw, 92px);
+  z-index: 15;
   display: flex;
-  justify-content: center;
-}
-
-.cupid-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
-}
-
-.cupid-flight-track {
-  position: relative;
-  height: 115px;
-  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  --cupid-p: 0;
 }
 
-.flight-path-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.cupid-arrow {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: clamp(72px, 12vw, 108px);
-  transform-origin: center;
-  /* Static / reduced-motion end state: landed cleanly by the heart */
-  transform: translate(calc(var(--cupid-p) * 100%), -50%);
-}
-
-/* Native CSS positioning across full flight track width using container query or left/translate */
-.cupid-arrow {
-  left: 4%;
-  transform:
-    translateX(calc(var(--cupid-p) * clamp(120px, 34vw, 395px)))
-    translateY(calc(-50% - sin(calc(var(--cupid-p) * 3.14159)) * 28px))
-    rotate(calc(-10deg + var(--cupid-p) * 16deg));
-}
-
-.cupid-arrow svg {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 4px 12px rgba(230, 57, 70, 0.55));
-}
-
-.cupid-target {
+.rail-heart-target {
   position: relative;
-  width: clamp(84px, 15vw, 136px);
+  width: clamp(44px, 5.5vw, 76px);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
-.target-burst {
+.rail-heart-glow {
   position: absolute;
-  inset: -12%;
+  inset: -18%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 56, 59, 0.55), rgba(230, 184, 92, 0.2) 50%, transparent 72%);
+  background: radial-gradient(circle, rgba(229, 56, 59, 0.65), rgba(230, 184, 92, 0.25) 50%, transparent 72%);
   opacity: calc(0.2 + var(--cupid-p) * 0.8);
   transform: scale(calc(0.75 + var(--cupid-p) * 0.45));
+}
+
+.rail-heart-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  transform: scale(calc(0.88 + var(--cupid-p) * 0.16));
+  filter: drop-shadow(0 8px 20px rgba(229, 56, 59, 0.55));
+  transition: transform 220ms ease-out;
+}
+
+.rail-heart-target.is-exploded .rail-heart-svg {
+  animation: rail-heart-boom 680ms cubic-bezier(0.17, 0.89, 0.32, 1.49);
+}
+
+@keyframes rail-heart-boom {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.rail-heart-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
   pointer-events: none;
 }
 
-.target-heart-svg {
+.rail-mini-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: var(--size, 1rem);
+  line-height: 1;
+  opacity: 0;
+  filter: drop-shadow(0 2px 6px rgba(229, 56, 59, 0.55));
+  animation: rail-heart-confetti-burst 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rail-heart-confetti-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx, 60px)), calc(-50% + var(--ty, 40px))) scale(1.08) rotate(var(--rot, 180deg));
+    opacity: 0;
+  }
+}
+
+.rail-track {
   position: relative;
+  flex: 1;
+  width: 100%;
+  margin: 0.25rem 0;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+.rail-trajectory-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rail-arrow-mover {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate3d(
+    calc(-50% + var(--arrow-x, 0px)),
+    calc(var(--arrow-y, 0px) - 50%),
+    0
+  ) rotate(var(--arrow-rot, 0deg));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.rail-arrow {
+  width: clamp(22px, 2.8vw, 32px);
+  opacity: calc(0.35 + var(--cupid-p) * 0.65);
+}
+
+.rail-arrow svg {
   width: 100%;
   height: auto;
-  transform: scale(calc(0.88 + var(--cupid-p) * 0.2));
-  filter: drop-shadow(0 10px 26px rgba(229, 56, 59, 0.5));
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(230, 57, 70, 0.65));
 }
 
-.cupid-caption {
-  margin: 1.5rem auto 0;
-  text-align: center;
-  font-family: var(--font-script);
-  font-size: clamp(1.5rem, 3.2vw, 2.05rem);
-  color: var(--rose-blush);
-  opacity: calc(0.35 + var(--cupid-p) * 0.65);
-  transform: translateY(calc((1 - var(--cupid-p)) * 14px));
+.rail-cupid {
+  width: clamp(50px, 6.8vw, 92px);
+  flex-shrink: 0;
 }
 
-/* Native CSS Scroll-Driven Animation when supported and motion allowed */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    body:not(.motion-paused) .cupid-section {
-      view-timeline: --cupid-tl block;
-      timeline-scope: --cupid-tl;
-    }
-
-    @keyframes cupid-arrow-flight {
-      0% {
-        transform: translateX(0) translateY(-42%) rotate(-12deg);
-        opacity: 0.85;
-      }
-      50% {
-        transform: translateX(clamp(60px, 17vw, 195px)) translateY(-84%) rotate(-2deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateX(clamp(120px, 34vw, 395px)) translateY(-48%) rotate(6deg);
-        opacity: 1;
-      }
-    }
-
-    @keyframes cupid-heart-bloom {
-      0% {
-        transform: scale(0.86);
-      }
-      72% {
-        transform: scale(0.95);
-      }
-      88% {
-        transform: scale(1.14);
-      }
-      100% {
-        transform: scale(1.06);
-      }
-    }
-
-    @keyframes cupid-caption-reveal {
-      0%, 55% {
-        opacity: 0.3;
-        transform: translateY(14px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    body:not(.motion-paused) .cupid-arrow {
-      animation: cupid-arrow-flight auto linear both;
-      animation-timeline: --cupid-tl;
-      animation-range: entry 20% cover 70%;
-    }
-
-    body:not(.motion-paused) .target-heart-svg {
-      animation: cupid-heart-bloom auto ease-out both;
-      animation-timeline: --cupid-tl;
-      animation-range: entry 20% cover 70%;
-    }
-
-    body:not(.motion-paused) .cupid-caption {
-      animation: cupid-caption-reveal auto ease-out both;
-      animation-timeline: --cupid-tl;
-      animation-range: entry 20% cover 70%;
-    }
-  }
+.rail-cupid-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cupid-section {
-    min-height: auto;
+  .cupid-rail {
     --cupid-p: 1;
   }
-  .cupid-sticky {
-    position: static;
+  .rail-heart-target.is-exploded .rail-heart-svg {
+    animation: none;
   }
 }
 
-body.motion-paused .cupid-section {
+body.motion-paused .cupid-rail {
   --cupid-p: 1;
-}
-
-@media (max-width: 580px) {
-  .cupid-section {
-    min-height: 110vh;
-  }
-  .cupid-arena {
-    gap: 0.2rem;
-  }
-  .cupid-flight-track {
-    height: 84px;
-  }
-  @keyframes cupid-arrow-flight {
-    0% {
-      transform: translateX(0) translateY(-42%) rotate(-12deg);
-    }
-    50% {
-      transform: translateX(22vw) translateY(-76%) rotate(-2deg);
-    }
-    100% {
-      transform: translateX(40vw) translateY(-48%) rotate(6deg);
-    }
-  }
-  .cupid-arrow {
-    transform:
-      translateX(calc(var(--cupid-p) * 38vw))
-      translateY(calc(-50% - sin(calc(var(--cupid-p) * 3.14159)) * 20px))
-      rotate(calc(-10deg + var(--cupid-p) * 16deg));
-  }
 }
 
 /* ---------------- Section 3: Polaroid Photo Carousel ---------------- */
@@ -1348,7 +1289,7 @@ body.motion-paused .cupid-section {
 
 .cake-tier-top {
   position: relative;
-  width: 210px;
+  width: min(210px, 68vw);
   height: 58px;
   border-radius: 14px 14px 4px 4px;
   background: linear-gradient(180deg, #9e0b22, #660708);
@@ -1400,7 +1341,7 @@ body.motion-paused .cupid-section {
 
 .cake-tier-bottom {
   position: relative;
-  width: 268px;
+  width: min(268px, 82vw);
   height: 72px;
   border-radius: 10px 10px 6px 6px;
   background: linear-gradient(180deg, #800f2f, #480517);
@@ -1419,7 +1360,7 @@ body.motion-paused .cupid-section {
 }
 
 .cake-plate {
-  width: 306px;
+  width: min(306px, 90vw);
   height: 14px;
   border-radius: 999px;
   background: linear-gradient(90deg, #cfc5c8, #ffffff, #cfc5c8);
@@ -1457,13 +1398,4 @@ body.motion-paused .cupid-section {
 .wish-reveal-sub {
   margin: 0;
   color: var(--ivory);
-}
-
-/* ---------------- Footer ---------------- */
-.site-footer {
-  padding: 2rem 1.25rem 3rem;
-  text-align: center;
-  color: rgba(250, 246, 242, 0.65);
-  font-size: 0.9rem;
-  border-top: 1px solid rgba(255, 204, 213, 0.12);
 }
