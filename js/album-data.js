@@ -10,7 +10,7 @@ window.ALBUM_MEMORIES = [
     width: 488,
     height: 1024,
     alt: "Us standing together at the mall, you in a white eyelet dress and me in a black jacket",
-    caption: "Our first Kiss",
+    caption: "Outing @ Junction Mall",
     date: "Chapter 01",
     tilt: -1.8
   },
